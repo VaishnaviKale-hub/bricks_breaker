@@ -2,8 +2,8 @@ const r = require("raylib");
 
 const setup = () => {
   const screen = {
-    width: 200,
-    height: 500,
+    width: 800,
+    height: 800,
     fps: 60,
   };
 
@@ -11,7 +11,45 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, "Word Scramble Game");
   r.SetTargetFPS(screen.fps);
 
-  return { screen };
+  const paddle = {
+    x: 350,
+    y: 750,
+    width: 100,
+    height: 15,
+    speed: 400,
+  };
+
+  const ball = {
+    x: 400,
+    y: 735,
+    radius: 15,
+    velocity: {
+      x: 250,
+      y: -250,
+    },
+    isMoving: false,
+  };
+
+  const colorPallet = [r.RED, r.ORANGE, r.GREEN, r.BLUE];
+
+  const brickConfig = {
+    row: 5,
+    column: 10,
+    width: 65,
+    height: 40,
+    startX: 28,
+    startY: 150,
+    gap: 10,
+  };
+
+  return {
+    screen,
+    paddle,
+    ball,
+    brickConfig,
+    colorPallet,
+    bricks,
+  };
 };
 
 const update = (world) => {};
