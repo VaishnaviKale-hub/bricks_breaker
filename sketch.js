@@ -65,7 +65,7 @@ const update = (world) => {
   }
 
   movePaddle(paddle, screen, dt);
-  moveBall(ball, dt);
+  moveBall(ball, paddle, screen, dt);
 };
 
 const draw = (world) => {

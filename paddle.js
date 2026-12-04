@@ -9,7 +9,6 @@ const movePaddle = (paddle, screen, dt) => {
     paddle.x -= paddle.speed * dt;
   }
 
-  // Keep paddle inside the screen
   if (paddle.x + paddle.width > screen.width) {
     paddle.x = screen.width - paddle.width;
   }
