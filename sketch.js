@@ -3,7 +3,7 @@ const r = require("raylib");
 const setup = () => {
   const screen = {
     width: 200,
-    height: 500,
+    height: 400,
     fps: 50,
   };
 
