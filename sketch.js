@@ -4,7 +4,7 @@ const setup = () => {
   const screen = {
     width: 200,
     height: 500,
-    fps: 50,
+    fps: 60,
   };
 
   r.SetTraceLogLevel(r.LOG_NONE);
