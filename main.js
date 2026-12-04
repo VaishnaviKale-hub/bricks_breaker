@@ -11,4 +11,5 @@ const main = () => {
   loop(world);
   sketch.teardown(world);
 };
+
 main();
