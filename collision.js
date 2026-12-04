@@ -1,4 +1,6 @@
 const r = require("raylib");
+r.InitAudioDevice();
+const sound = r.LoadSound("./sounds/pop.wav");
 
 const isCollidingWithPaddle = (paddle, ball) => {
   const ballRect = {
@@ -19,21 +21,25 @@ const isCollidingWithPaddle = (paddle, ball) => {
 };
 
 const handleCollisionWithPaddle = (paddle, ball) => {
+  r.PlaySound(sound);
   ball.velocity.y *= -1;
 };
 
 const handleWallCollision = (ball, screen) => {
   if (ball.x + ball.radius >= screen.width) {
+    r.PlaySound(sound);
     ball.x = screen.width - ball.radius;
     ball.velocity.x *= -1;
   }
 
   if (ball.x - ball.radius <= 0) {
+    r.PlaySound(sound);
     ball.x = ball.radius;
     ball.velocity.x *= -1;
   }
 
   if (ball.y - ball.radius <= 0) {
+    r.PlaySound(sound);
     ball.y = ball.radius;
     ball.velocity.y *= -1;
   }
@@ -59,6 +65,7 @@ function changeVelocityofBall(ball, brick) {
 function handleBrickCollision(ball, bricks, game) {
   for (const index in bricks) {
     if (brickCollision(ball, bricks[index])) {
+      r.PlaySound(sound);
       changeVelocityofBall(ball, bricks[index]);
       game.score += 1;
       bricks.splice(index, 1);
