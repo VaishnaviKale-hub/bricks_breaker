@@ -1,7 +1,8 @@
 const r = require("raylib");
-const { createBricks, drawBricks } = require("./bricks");
+const { createBricks } = require("./bricks");
 const { movePaddle } = require("./paddle");
 const { moveBall } = require("./ball");
+const { draw_ui } = require("./game_ui");
 
 const setup = () => {
   const screen = {
@@ -33,7 +34,7 @@ const setup = () => {
     isMoving: false,
   };
 
-  const colorPallet = [r.RED, r.ORANGE, r.GREEN, r.BLUE];
+  const colorPallet = [r.BROWN, r.GRAY, r.DARKGRAY, r.DARKBROWN, r.LIGHTGRAY];
 
   const brickConfig = {
     row: 5,
@@ -69,20 +70,9 @@ const update = (world) => {
 };
 
 const draw = (world) => {
-  const {
-    paddle,
-    ball: { x, y, radius },
-    bricks,
-  } = world;
-
   r.BeginDrawing();
-
   r.ClearBackground(r.BLACK);
-
-  r.DrawRectangleRec(paddle, r.BROWN);
-  drawBricks(bricks);
-  r.DrawCircle(x, y, radius, r.WHITE);
-
+  draw_ui(world);
   r.EndDrawing();
 };
 const running = () => {
