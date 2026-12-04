@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { createBricks, drawBricks } = require("./bricks");
 
 const setup = () => {
   const screen = {
@@ -41,6 +42,7 @@ const setup = () => {
     startY: 150,
     gap: 10,
   };
+  const bricks = createBricks(brickConfig, colorPallet);
 
   return {
     screen,
@@ -55,11 +57,22 @@ const setup = () => {
 const update = (world) => {};
 
 const draw = (world) => {
+  const {
+    paddle,
+    ball: { x, y, radius },
+    bricks,
+  } = world;
+
   r.BeginDrawing();
+
   r.ClearBackground(r.BLACK);
+
+  r.DrawRectangleRec(paddle, r.BROWN);
+  drawBricks(bricks);
+  r.DrawCircle(x, y, radius, r.WHITE);
+
   r.EndDrawing();
 };
-
 const running = () => {
   return !r.WindowShouldClose();
 };
