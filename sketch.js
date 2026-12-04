@@ -20,7 +20,7 @@ const setup = () => {
     y: 750,
     width: 100,
     height: 15,
-    speed: 400,
+    speed: 500,
   };
 
   const ball = {
@@ -28,8 +28,8 @@ const setup = () => {
     y: 735,
     radius: 15,
     velocity: {
-      x: 250,
-      y: -250,
+      x: 200,
+      y: -200,
     },
     isMoving: false,
   };
@@ -47,6 +47,7 @@ const setup = () => {
   };
   const bricks = createBricks(brickConfig, colorPallet);
 
+  const game = { score: 0 };
   return {
     screen,
     paddle,
@@ -54,11 +55,12 @@ const setup = () => {
     brickConfig,
     colorPallet,
     bricks,
+    game,
   };
 };
 
 const update = (world) => {
-  const { screen, paddle, ball, bricks } = world;
+  const { screen, paddle, ball, bricks, game } = world;
   const dt = r.GetFrameTime();
 
   if (r.IsKeyPressed(r.KEY_UP)) {
@@ -66,7 +68,7 @@ const update = (world) => {
   }
 
   movePaddle(paddle, screen, dt);
-  moveBall(ball, paddle, screen, dt);
+  moveBall(ball, paddle, bricks, screen, game, dt);
 };
 
 const draw = (world) => {
