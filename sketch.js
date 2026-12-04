@@ -1,5 +1,6 @@
 const r = require("raylib");
 const { createBricks, drawBricks } = require("./bricks");
+const { movePaddle } = require("./paddle");
 
 const setup = () => {
   const screen = {
@@ -54,7 +55,12 @@ const setup = () => {
   };
 };
 
-const update = (world) => {};
+const update = (world) => {
+  const { screen, paddle, ball, bricks } = world;
+  const dt = r.GetFrameTime();
+
+  movePaddle(paddle, screen, dt);
+};
 
 const draw = (world) => {
   const {
