@@ -69,7 +69,7 @@ const update = (world) => {
     ball.isMoving = true;
   }
   if (game.lives === 0) {
-    return r.DrawText("GAME OVER", 400, 400, 30, r.RED);
+    return r.DrawText("GAME OVER", 170, 400, 80, r.RED);
   }
 
   movePaddle(paddle, screen, dt);

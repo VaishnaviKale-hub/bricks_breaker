@@ -40,7 +40,7 @@ const moveBall = (ball, paddle, bricks, screen, game, dt) => {
   }
   handleBrickCollision(ball, bricks, game);
 
-  if (ball.y - ball.radius > paddle.height + paddle.y && game.lives != 0) {
+  if (ball.y - ball.radius > paddle.height + paddle.y) {
     paddleReset(paddle);
     ballReset(ball);
     game.lives -= 1;
