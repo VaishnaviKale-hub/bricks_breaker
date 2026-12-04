@@ -45,7 +45,7 @@ const handleWallCollision = (ball, screen) => {
   }
 };
 
-function brickCollision(ball, brick) {
+const brickCollision = (ball, brick) => {
   const ballRect = {
     x: ball.x - ball.radius,
     y: ball.y - ball.radius,
@@ -54,15 +54,15 @@ function brickCollision(ball, brick) {
   };
 
   return r.CheckCollisionRecs(ballRect, brick.rec);
-}
+};
 
-function changeVelocityofBall(ball, brick) {
+const changeVelocityofBall = (ball, brick) => {
   const brickCenter = brick.x + brick.width / 2;
   if (ball.x < brickCenter || ball.x > brickCenter) ball.velocity.x *= -1;
   ball.velocity.y *= -1;
-}
+};
 
-function handleBrickCollision(ball, bricks, game) {
+const handleBrickCollision = (ball, bricks, game) => {
   for (const index in bricks) {
     if (brickCollision(ball, bricks[index])) {
       r.PlaySound(sound);
@@ -72,7 +72,7 @@ function handleBrickCollision(ball, bricks, game) {
       return;
     }
   }
-}
+};
 
 module.exports = {
   isCollidingWithPaddle,
