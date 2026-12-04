@@ -4,6 +4,7 @@ const {
   isCollidingWithPaddle,
   handleBrickCollision,
 } = require("./collision");
+const r = require("raylib");
 
 const moveBall = (ball, paddle, bricks, screen, game, dt) => {
   if (!ball.isMoving) {
@@ -21,9 +22,25 @@ const moveBall = (ball, paddle, bricks, screen, game, dt) => {
 
   handleBrickCollision(ball, bricks, game);
 
-  if (ball.y > paddle.height + paddle.y) {
-    // ball.isMoving = false;
-    console.log("GAME OVER");
+  if (ball.count === 0) {
+    return r.DrawText("Game Over", 400, 400, 22, r.BLACK);
+  }
+
+  if (ball.y - ball.radius > paddle.height + paddle.y) {
+    ((paddle.x = 350),
+      (paddle.y = 750),
+      (paddle.width = 100),
+      (paddle.height = 15),
+      (paddle.speed = 500),
+      (ball.x = 400),
+      (ball.y = 735),
+      (ball.radius = 15),
+      (ball.velocity = {
+        x: 200,
+        y: -200,
+      }),
+      (ball.isMoving = false),
+      (ball.count -= 1));
   }
 };
 

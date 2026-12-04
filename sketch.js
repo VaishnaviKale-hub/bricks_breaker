@@ -31,6 +31,7 @@ const setup = () => {
       x: 200,
       y: -200,
     },
+    count: 3,
     isMoving: false,
   };
 
