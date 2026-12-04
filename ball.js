@@ -2,8 +2,8 @@ const {
   handleCollisionWithPaddle,
   handleWallCollision,
   isCollidingWithPaddle,
+  handleBrickCollision,
 } = require("./collision");
-const { isBallCollideWithBrick } = require("./rough");
 
 const moveBall = (ball, paddle, bricks, screen, game, dt) => {
   if (!ball.isMoving) {
@@ -19,10 +19,10 @@ const moveBall = (ball, paddle, bricks, screen, game, dt) => {
     handleCollisionWithPaddle(paddle, ball);
   }
 
-  isBallCollideWithBrick(ball, bricks, game);
+  handleBrickCollision(ball, bricks, game);
 
   if (ball.y > paddle.height + paddle.y) {
-    ball.isMoving = false;
+    // ball.isMoving = false;
     console.log("GAME OVER");
   }
 };

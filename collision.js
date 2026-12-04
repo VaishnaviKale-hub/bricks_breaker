@@ -39,8 +39,37 @@ const handleWallCollision = (ball, screen) => {
   }
 };
 
+function brickCollision(ball, brick) {
+  const ballRect = {
+    x: ball.x - ball.radius,
+    y: ball.y - ball.radius,
+    width: ball.radius * 2,
+    height: ball.radius * 2,
+  };
+
+  return r.CheckCollisionRecs(ballRect, brick.rec);
+}
+
+function changeVelocityofBall(ball, brick) {
+  const brickCenter = brick.x + brick.width / 2;
+  if (ball.x < brickCenter || ball.x > brickCenter) ball.velocity.x *= -1;
+  ball.velocity.y *= -1;
+}
+
+function handleBrickCollision(ball, bricks, game) {
+  for (const index in bricks) {
+    if (brickCollision(ball, bricks[index])) {
+      changeVelocityofBall(ball, bricks[index]);
+      game.score += 1;
+      bricks.splice(index, 1);
+      return;
+    }
+  }
+}
+
 module.exports = {
   isCollidingWithPaddle,
   handleCollisionWithPaddle,
   handleWallCollision,
+  handleBrickCollision,
 };

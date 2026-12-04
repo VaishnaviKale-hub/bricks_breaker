@@ -14,12 +14,10 @@ function brickCollision(ball, brick) {
 function changeVelocityofBall(ball, brick) {
   const brickCenter = brick.x + brick.width / 2;
   if (ball.x < brickCenter || ball.x > brickCenter) ball.velocity.x *= -1;
-  // else if (ball.x === brickCenter)
   ball.velocity.y *= -1;
 }
 
-function isBallCollideWithBrick(ball, bricks, game) {
-  console.log("ball in isBallColl", ball);
+function handleBrickCollision(ball, bricks, game) {
   for (const brick of bricks) {
     if (brickCollision(ball, brick)) {
       changeVelocityofBall(ball, brick);
@@ -29,4 +27,4 @@ function isBallCollideWithBrick(ball, bricks, game) {
     }
   }
 }
-module.exports = { isBallCollideWithBrick };
+module.exports = { handleBrickCollision };
