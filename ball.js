@@ -47,4 +47,4 @@ const moveBall = (ball, paddle, bricks, screen, game, dt) => {
   }
 };
 
-module.exports = { moveBall };
+module.exports = { moveBall, ballReset, paddleReset };

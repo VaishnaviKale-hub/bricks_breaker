@@ -20,6 +20,14 @@ const isCollidingWithPaddle = (paddle, ball) => {
   return r.CheckCollisionRecs(ballRect, paddleRect);
 };
 
+const checkMouseCollision = (rect, mousePosition) => {
+  return (
+    mousePosition.x >= rect.x &&
+    mousePosition.x <= rect.x + rect.width &&
+    mousePosition.y >= rect.y &&
+    mousePosition.y <= rect.y + rect.height
+  );
+};
 const handleCollisionWithPaddle = (paddle, ball) => {
   r.PlaySound(sound);
   ball.velocity.y *= -1;
@@ -75,6 +83,7 @@ const handleBrickCollision = (ball, bricks, game) => {
 };
 
 module.exports = {
+  checkMouseCollision,
   isCollidingWithPaddle,
   handleCollisionWithPaddle,
   handleWallCollision,

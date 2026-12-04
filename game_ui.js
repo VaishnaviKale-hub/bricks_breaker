@@ -15,6 +15,8 @@ const draw_ui = (world) => {
     paddle,
     ball: { x, y, radius },
     bricks,
+    game,
+    restartButton,
   } = world;
 
   drawBricks(bricks);
@@ -24,6 +26,11 @@ const draw_ui = (world) => {
   r.DrawRectangleRec(paddle, r.BROWN);
   r.DrawCircle(x, y, radius, r.WHITE);
   drawLives(world.game.lives);
+
+  if (game.isGameOver) {
+    r.DrawRectangleRec(restartButton, r.WHITE);
+    r.DrawText("RESTART", 300, 560, 40, r.BLACK);
+  }
 };
 
 module.exports = { draw_ui };

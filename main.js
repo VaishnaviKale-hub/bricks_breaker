@@ -1,5 +1,4 @@
 const sketch = require("./sketch");
-const r = require("raylib");
 
 const loop = (world) => {
   while (sketch.running()) {

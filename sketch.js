@@ -1,8 +1,9 @@
 const r = require("raylib");
 const { createBricks } = require("./bricks");
 const { movePaddle } = require("./paddle");
-const { moveBall } = require("./ball");
+const { moveBall, ballReset, paddleReset } = require("./ball");
 const { draw_ui } = require("./game_ui");
+const { checkMouseCollision } = require("./collision");
 r.InitAudioDevice();
 
 const setup = () => {
@@ -34,6 +35,12 @@ const setup = () => {
     },
     isMoving: false,
   };
+  const restartButton = {
+    x: 290,
+    y: 550,
+    width: 220,
+    height: 60,
+  };
 
   const colorPallet = [r.BROWN, r.GRAY, r.DARKGRAY, r.DARKBROWN, r.LIGHTGRAY];
 
@@ -46,10 +53,15 @@ const setup = () => {
     startY: 150,
     gap: 10,
   };
-  const bricks = createBricks(brickConfig, colorPallet);
+  let bricks = createBricks(brickConfig, colorPallet);
 
-  const game = { score: 0, lives: 3, bgm: r.LoadSound("./sounds/bg.wav") };
-  // r.PlayMusicStream(game.bgm);
+  const game = {
+    score: 0,
+    lives: 3,
+    bgm: r.LoadMusicStream("./sounds/bg.wav"),
+    isGameOver: false,
+  };
+  r.PlayMusicStream(game.bgm);
   return {
     screen,
     paddle,
@@ -58,20 +70,49 @@ const setup = () => {
     colorPallet,
     bricks,
     game,
+    restartButton,
   };
 };
 
+const isRestartClicked = (restartButton) => {
+  if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
+    // console.log(restartButton);
+    const mousePosition = r.GetMousePosition();
+    return checkMouseCollision(restartButton, mousePosition);
+  }
+  return false;
+};
+
 const update = (world) => {
-  const { screen, paddle, ball, bricks, game } = world;
+  const { screen, paddle, ball, bricks, game, restartButton } = world;
   const dt = r.GetFrameTime();
 
   if (r.IsKeyPressed(r.KEY_UP)) {
     ball.isMoving = true;
   }
+
   if (game.lives === 0) {
-    return r.DrawText("GAME OVER", 170, 400, 80, r.RED);
+    game.isGameOver = true;
+    ball.isMoving = false;
+    r.DrawText("GAME OVER", 170, 400, 80, r.RED);
   }
 
+  if (bricks.length === 0) {
+    game.isGameOver = true;
+    ball.isMoving = false;
+    r.DrawText("You Won", 200, 400, 80, r.GOLD);
+  }
+
+  if (isRestartClicked(restartButton) && !ball.isMoving) {
+    game.lives = 3;
+    game.score = 0;
+    game.isGameOver = false;
+    ballReset(ball);
+    paddleReset(paddle);
+    world.bricks = createBricks(world.brickConfig, world.colorPallet);
+  }
+
+  r.UpdateMusicStream(world.game.bgm);
   movePaddle(paddle, screen, dt);
   moveBall(ball, paddle, bricks, screen, game, dt);
 };
@@ -87,7 +128,9 @@ const running = () => {
   return !r.WindowShouldClose();
 };
 
-const teardown = () => {
+const teardown = (world) => {
+  r.UnloadMusicStream(world.game.bgm);
+  r.CloseAudioDevice();
   r.CloseWindow();
 };
 
