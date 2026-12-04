@@ -4,7 +4,6 @@ const {
   isCollidingWithPaddle,
   handleBrickCollision,
 } = require("./collision");
-const r = require("raylib");
 
 const paddleReset = (paddle) => {
   paddle.x = 350;

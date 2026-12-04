@@ -11,7 +11,6 @@ const drawLives = (lives) => {
 
 const draw_ui = (world) => {
   const {
-    screen,
     paddle,
     ball: { x, y, radius },
     bricks,

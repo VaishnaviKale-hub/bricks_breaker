@@ -53,6 +53,7 @@ const setup = () => {
     startY: 150,
     gap: 10,
   };
+
   let bricks = createBricks(brickConfig, colorPallet);
 
   const game = {
@@ -62,6 +63,7 @@ const setup = () => {
     isGameOver: false,
   };
   r.PlayMusicStream(game.bgm);
+
   return {
     screen,
     paddle,
@@ -76,8 +78,8 @@ const setup = () => {
 
 const isRestartClicked = (restartButton) => {
   if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
-    // console.log(restartButton);
     const mousePosition = r.GetMousePosition();
+
     return checkMouseCollision(restartButton, mousePosition);
   }
   return false;
