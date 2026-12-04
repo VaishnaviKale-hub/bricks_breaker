@@ -3,6 +3,7 @@ const { createBricks } = require("./bricks");
 const { movePaddle } = require("./paddle");
 const { moveBall } = require("./ball");
 const { draw_ui } = require("./game_ui");
+r.InitAudioDevice();
 
 const setup = () => {
   const screen = {
@@ -31,7 +32,6 @@ const setup = () => {
       x: 200,
       y: -200,
     },
-    count: 3,
     isMoving: false,
   };
 
@@ -48,7 +48,8 @@ const setup = () => {
   };
   const bricks = createBricks(brickConfig, colorPallet);
 
-  const game = { score: 0 };
+  const game = { score: 0, lives: 3, bgm: r.LoadSound("./sounds/bg.wav") };
+  // r.PlayMusicStream(game.bgm);
   return {
     screen,
     paddle,
@@ -67,6 +68,9 @@ const update = (world) => {
   if (r.IsKeyPressed(r.KEY_UP)) {
     ball.isMoving = true;
   }
+  if (game.lives === 0) {
+    return r.DrawText("GAME OVER", 400, 400, 30, r.RED);
+  }
 
   movePaddle(paddle, screen, dt);
   moveBall(ball, paddle, bricks, screen, game, dt);
@@ -78,9 +82,11 @@ const draw = (world) => {
   draw_ui(world);
   r.EndDrawing();
 };
+
 const running = () => {
   return !r.WindowShouldClose();
 };
+
 const teardown = () => {
   r.CloseWindow();
 };
