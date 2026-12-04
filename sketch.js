@@ -14,7 +14,7 @@ const setup = () => {
   };
 
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(screen.width, screen.height, "Word Scramble Game");
+  r.InitWindow(screen.width, screen.height, "Bricks Breaker");
   r.SetTargetFPS(screen.fps);
 
   const paddle = {

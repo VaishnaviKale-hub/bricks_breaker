@@ -21,7 +21,7 @@ const draw_ui = (world) => {
   drawBricks(bricks);
 
   r.DrawText("BRICKS BREAKER", 180, 50, 50, r.WHITE);
-  r.DrawText(`Score:${world.game.score}`, 650, 100, 30, r.GREEN);
+  r.DrawText(`Score:${world.game.score}`, 650, 105, 30, r.WHITE);
   r.DrawRectangleRec(paddle, r.BROWN);
   r.DrawCircle(x, y, radius, r.WHITE);
   drawLives(world.game.lives);
